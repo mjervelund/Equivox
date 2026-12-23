@@ -28,6 +28,11 @@ public class FireworkProcessor extends PersistentComponentProcessor<Fireworks> {
 	public static final FireworkProcessor INSTANCE = new FireworkProcessor();
 	private static final ResourceKey<Item> FIREWORK_ROCKET = BuiltInRegistries.ITEM.getResourceKey(Items.FIREWORK_ROCKET).orElseThrow();
 
+	/**
+	 * How many rockets the vanilla recipe gives, however much gunpowder and however many stars go in.
+	 */
+	private static final int ROCKETS_PER_CRAFT = 3;
+
 	//Lookup min emc value for these ingredients, so that if any mods expand on them with ATs, we can make use of it
 	private long powderEmc;
 
@@ -49,12 +54,14 @@ public class FireworkProcessor extends PersistentComponentProcessor<Fireworks> {
 	@Override
 	@Range(from = 0, to = Long.MAX_VALUE)
 	protected long recalculateEMC(@NotNull ItemInfo info, @Range(from = 1, to = Long.MAX_VALUE) long currentEMC, @NotNull Fireworks fireworks) throws ArithmeticException {
+		//What was added to the recipe on top of the paper and the first piece of gunpowder
+		long addedEmc = 0;
 		int flightDuration = fireworks.flightDuration();
 		if (flightDuration > 1) {//Greater than default flight duration, factor in the extra pieces of gunpowder necessary
 			if (powderEmc == 0) {//No emc value for gunpowder
 				return 0;
 			}
-			currentEMC = Math.addExact(currentEMC, Math.multiplyExact(flightDuration - 1, powderEmc));
+			addedEmc = Math.multiplyExact(flightDuration - 1, powderEmc);
 		}
 
 		for (FireworkExplosion explosion : fireworks.explosions()) {
@@ -65,9 +72,10 @@ public class FireworkProcessor extends PersistentComponentProcessor<Fireworks> {
 				//No emc representation of this star, bail out
 				return 0;
 			}
-			currentEMC = Math.addExact(currentEMC, starEmc);
+			addedEmc = Math.addExact(addedEmc, starEmc);
 		}
-		return currentEMC;
+		//The added ingredients are shared by all the rockets of one craft
+		return Math.addExact(currentEMC, addedEmc / ROCKETS_PER_CRAFT);
 	}
 
 	@Override
