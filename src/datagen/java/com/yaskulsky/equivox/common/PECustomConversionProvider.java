@@ -94,8 +94,6 @@ public class PECustomConversionProvider extends CustomConversionProvider {
 				//Note: We don't use tags here as the recipes themselves don't use tags
 				// A star with no color and default shape would line up to just being gunpowder
 				.conversion(Items.FIREWORK_STAR).ingredient(Items.GUNPOWDER).end()
-				// A rocket with no explosion and default flight duration would just be a piece of paper and gunpowder
-				.conversion(Items.FIREWORK_ROCKET).ingredient(Items.PAPER).ingredient(Items.GUNPOWDER).end()
 				//Note: suspicious blocks only can be gotten by them falling for over thirty seconds (for example bubble column)
 				// and don't keep their loot if placed by a player, so we can just set them as the same as the normal block they
 				// turn into after brushing

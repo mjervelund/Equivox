@@ -574,22 +574,6 @@
           "ingredients": [
             {
               "type": "equivox:item",
-              "id": "minecraft:paper"
-            },
-            {
-              "type": "equivox:item",
-              "id": "minecraft:gunpowder"
-            }
-          ],
-          "output": {
-            "type": "equivox:item",
-            "id": "minecraft:firework_rocket"
-          }
-        },
-        {
-          "ingredients": [
-            {
-              "type": "equivox:item",
               "id": "minecraft:gravel"
             }
           ],
