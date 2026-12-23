@@ -1885,11 +1885,6 @@
       },
       {
         "type": "equivox:item",
-        "emc_value": 192,
-        "id": "minecraft:name_tag"
-      },
-      {
-        "type": "equivox:item",
         "emc_value": 2048,
         "tag": "minecraft:creeper_drop_music_discs"
       },

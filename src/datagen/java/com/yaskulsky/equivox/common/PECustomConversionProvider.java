@@ -335,7 +335,6 @@ public class PECustomConversionProvider extends CustomConversionProvider {
 				.before(Items.DRAGON_EGG, 262_144)
 				.before(Items.SADDLE, 192)
 				.before(Items.ECHO_SHARD, 192)
-				.before(Items.NAME_TAG, 192)
 				.before(ItemTags.CREEPER_DROP_MUSIC_DISCS, 2_048)
 				.before(Items.DISC_FRAGMENT_5, 192)
 				.before(Items.MUSIC_DISC_CREATOR, 40_960)
