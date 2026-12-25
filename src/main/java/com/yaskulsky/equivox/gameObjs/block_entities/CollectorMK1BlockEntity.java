@@ -69,7 +69,18 @@ public class CollectorMK1BlockEntity extends EmcBlockEntity implements MenuProvi
 			}
 		}
 	};
-	private final PECombinedItemStacks toSort = new PECombinedItemStacks(RangedResourceHandler.of(auxSlots, UPGRADING_SLOT, UPGRADING_SLOT + 1), input);
+	//The upgrading slot followed by the input. PECombinedItemStacks cannot set a slot of a ranged handler (it throws), so
+	// sorting writes to the inventories themselves
+	private final PECombinedItemStacks toSort = new PECombinedItemStacks(RangedResourceHandler.of(auxSlots, UPGRADING_SLOT, UPGRADING_SLOT + 1), input) {
+		@Override
+		public void set(int index, ItemResource resource, int amount) {
+			if (index == 0) {
+				auxSlots.set(UPGRADING_SLOT, resource, amount);
+			} else {
+				input.set(index - 1, resource, amount);
+			}
+		}
+	};
 	public static final int UPGRADING_SLOT = 0;
 	public static final int UPGRADE_SLOT = 1;
 	public static final int LOCK_SLOT = 2;
