@@ -27,6 +27,7 @@ import net.neoforged.neoforge.capabilities.ICapabilityProvider;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.item.ItemResource;
+import net.neoforged.neoforge.transfer.transaction.TransactionContext;
 import com.yaskulsky.equivox.api.inventory.PEItemStacksHandler;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.item.ItemResource;
@@ -61,10 +62,9 @@ public class EntropySinkBlockEntity extends EmcBlockEntity {
 
 	private final EnumEntropySinkTier tier;
 	private final PEItemStacksHandler inventory = new StackHandler(INVENTORY_SIZE) {
-		@NotNull
 		@Override
-		public ItemStack insertItem(int slot, @NotNull ItemStack stack, boolean simulate) {
-			return canBurn(stack) ? super.insertItem(slot, stack, simulate) : stack;
+		public int insert(int index, ItemResource resource, int amount, TransactionContext transaction) {
+			return !resource.isEmpty() && canBurn(resource.toStack()) ? super.insert(index, resource, amount, transaction) : 0;
 		}
 	};
 	private final ResourceHandler<ItemResource> automationInventory = new WrappedItemHandler(inventory, WrappedItemHandler.WriteMode.IN);
