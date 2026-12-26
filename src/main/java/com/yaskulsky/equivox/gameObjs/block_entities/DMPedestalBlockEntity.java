@@ -206,4 +206,9 @@ public class DMPedestalBlockEntity extends EmcBlockEntity implements IDMPedestal
 	public PEItemStacksHandler getInventory() {
 		return inventory;
 	}
+
+	@Override
+	protected ResourceHandler<ItemResource> getContentsToDrop() {
+		return inventory;
+	}
 }

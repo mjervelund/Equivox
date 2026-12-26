@@ -259,4 +259,9 @@ public class CondenserBlockEntity extends EmcChestBlockEntity {
 	public Component getDisplayName() {
 		return TextComponentUtil.build(PEBlocks.CONDENSER);
 	}
+
+	@Override
+	protected ResourceHandler<ItemResource> getContentsToDrop() {
+		return getAutomationHandler(null);
+	}
 }

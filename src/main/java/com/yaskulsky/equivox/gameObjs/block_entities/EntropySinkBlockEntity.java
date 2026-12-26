@@ -240,4 +240,9 @@ public class EntropySinkBlockEntity extends EmcBlockEntity {
 		}
 		output.putInt("tick_counter", tickCounter);
 	}
+
+	@Override
+	protected ResourceHandler<ItemResource> getContentsToDrop() {
+		return inventory;
+	}
 }

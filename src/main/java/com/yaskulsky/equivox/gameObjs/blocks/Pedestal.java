@@ -95,13 +95,6 @@ public class Pedestal extends Block implements SimpleWaterloggedBlock, PEEntityB
 	}
 
 	@Override
-	public void onBlockStateChange(LevelReader level, BlockPos pos, BlockState oldState, BlockState newState) {
-		if (oldState.getBlock() != newState.getBlock() && level instanceof Level world) {
-			dropItem(world, pos);
-		}
-	}
-
-	@Override
 	@Deprecated
 	public void attack(@NotNull BlockState state, Level level, @NotNull BlockPos pos, @NotNull Player player) {
 		if (!level.isClientSide()) {

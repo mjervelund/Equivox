@@ -100,4 +100,9 @@ public class AlchBlockEntityChest extends EmcChestBlockEntity {
 	public Component getDisplayName() {
 		return TextComponentUtil.build(PEBlocks.ALCHEMICAL_CHEST);
 	}
+
+	@Override
+	protected ResourceHandler<ItemResource> getContentsToDrop() {
+		return inventory;
+	}
 }

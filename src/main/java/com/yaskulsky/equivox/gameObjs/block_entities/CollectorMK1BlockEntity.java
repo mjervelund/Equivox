@@ -354,4 +354,11 @@ public class CollectorMK1BlockEntity extends EmcBlockEntity implements MenuProvi
 	public Component getDisplayName() {
 		return TextComponentUtil.build(PEBlocks.COLLECTOR);
 	}
+
+	@Override
+	protected ResourceHandler<ItemResource> getContentsToDrop() {
+		//The lock slot only shows what to make
+		clearLocked();
+		return joined;
+	}
 }

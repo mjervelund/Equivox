@@ -550,4 +550,9 @@ public class DMFurnaceBlockEntity extends EmcBlockEntity implements MenuProvider
 			return !result.isEmpty();
 		}
 	}
+
+	@Override
+	protected ResourceHandler<ItemResource> getContentsToDrop() {
+		return joined;
+	}
 }
