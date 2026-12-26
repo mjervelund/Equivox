@@ -24,7 +24,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import com.yaskulsky.equivox.api.inventory.PEItemStacksHandler;
@@ -109,16 +108,5 @@ public class Collector extends BlockDirection implements PEEntityBlock<Collector
 			return MathUtils.scaleToRedstone(emcHolder.getStoredEmc(charging), emcHolder.getMaximumEmc(charging));
 		}
 		return MathUtils.scaleToRedstone(collector.getStoredEmc(), collector.getEmcToNextGoal());
-	}
-
-	@Override
-	public void onBlockStateChange(LevelReader level, BlockPos pos, BlockState oldState, BlockState newState) {
-		if (oldState.getBlock() != newState.getBlock() && level instanceof Level world) {
-			CollectorMK1BlockEntity ent = WorldHelper.getBlockEntity(CollectorMK1BlockEntity.class, world, pos);
-			if (ent != null) {
-				ent.clearLocked();
-			}
-		}
-		super.onBlockStateChange(level, pos, oldState, newState);
 	}
 }

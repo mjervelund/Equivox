@@ -9,7 +9,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.AbstractFurnaceBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.capabilities.Capabilities;
@@ -41,14 +40,6 @@ public class MatterFurnace extends AbstractFurnaceBlock implements IMatterBlock,
 			if (furnace != null) {
 				player.openMenu(furnace, pos);
 			}
-		}
-	}
-
-	@Override
-	public void onBlockStateChange(LevelReader level, BlockPos pos, BlockState oldState, BlockState newState) {
-		if (oldState.getBlock() != newState.getBlock() && level instanceof Level world && !world.isClientSide()) {
-			ResourceHandler<ItemResource> handler = WorldHelper.getItemHandler(world, pos, oldState, null, null);
-			WorldHelper.dropInventory(handler, world, pos);
 		}
 	}
 

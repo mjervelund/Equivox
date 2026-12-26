@@ -23,6 +23,8 @@ import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.chunk.status.ChunkStatus;
 import com.yaskulsky.equivox.api.inventory.PEItemStacksHandler;
 import net.neoforged.neoforge.capabilities.BlockCapabilityCache;
+import net.neoforged.neoforge.transfer.ResourceHandler;
+import net.neoforged.neoforge.transfer.item.ItemResource;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.jetbrains.annotations.Range;
@@ -120,6 +122,26 @@ public abstract class EmcBlockEntity extends BaseEmcBlockEntity {
 		}
 		if (recheckComparators && !level.isClientSide()) {
 			updateComparators = true;
+		}
+	}
+
+	/**
+	 * The items this block holds, given out once when it is removed. Only real slots belong here, not a view that offers items
+	 * somebody still has to pay for.
+	 *
+	 * @return The handler, or null if there is nothing to give out
+	 */
+	@Nullable
+	protected ResourceHandler<ItemResource> getContentsToDrop() {
+		return null;
+	}
+
+	@Override
+	public void preRemoveSideEffects(@NotNull BlockPos pos, @NotNull BlockState state) {
+		super.preRemoveSideEffects(pos, state);
+		//The last moment the block entity is still there: Block#onBlockStateChange is called when it is already gone
+		if (level != null && !level.isClientSide()) {
+			WorldHelper.dropInventory(getContentsToDrop(), level, pos);
 		}
 	}
 
