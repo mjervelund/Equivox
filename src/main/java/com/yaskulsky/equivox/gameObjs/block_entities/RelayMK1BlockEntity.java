@@ -266,4 +266,9 @@ public class RelayMK1BlockEntity extends EmcBlockEntity implements MenuProvider,
 	public Component getDisplayName() {
 		return PELang.GUI_RELAY_MK1.translate();
 	}
+
+	@Override
+	protected ResourceHandler<ItemResource> getContentsToDrop() {
+		return joined;
+	}
 }

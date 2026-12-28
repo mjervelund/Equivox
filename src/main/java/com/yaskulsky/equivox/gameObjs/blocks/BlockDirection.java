@@ -1,14 +1,12 @@
 package com.yaskulsky.equivox.gameObjs.blocks;
 
 import com.yaskulsky.equivox.gameObjs.registries.PEItems;
-import com.yaskulsky.equivox.utils.WorldHelper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.Mirror;
@@ -16,11 +14,6 @@ import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.Property;
-import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.transfer.ResourceHandler;
-import net.neoforged.neoforge.transfer.item.ItemResource;
-import net.neoforged.neoforge.transfer.ResourceHandler;
-import net.neoforged.neoforge.transfer.item.ItemResource;
 import org.jetbrains.annotations.NotNull;
 
 public abstract class BlockDirection extends Block {
@@ -41,15 +34,6 @@ public abstract class BlockDirection extends Block {
 	@Override
 	public BlockState getStateForPlacement(BlockPlaceContext ctx) {
 		return defaultBlockState().setValue(FACING, ctx.getHorizontalDirection().getOpposite());
-	}
-
-	@Override
-	public void onBlockStateChange(LevelReader level, BlockPos pos, BlockState oldState, BlockState newState) {
-		if (oldState.getBlock() != newState.getBlock() && level instanceof Level world && !world.isClientSide()) {
-			ResourceHandler<ItemResource> resourceHandler = world.getCapability(Capabilities.Item.BLOCK, pos, oldState, null, null);
-			ResourceHandler<ItemResource> handler = resourceHandler == null ? null : /*ResourceHandler<ItemResource>.of*/(resourceHandler);
-			WorldHelper.dropInventory(handler, world, pos);
-		}
 	}
 
 	@Override

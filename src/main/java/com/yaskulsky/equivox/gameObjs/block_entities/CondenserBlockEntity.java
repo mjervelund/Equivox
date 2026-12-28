@@ -322,6 +322,11 @@ public class CondenserBlockEntity extends EmcChestBlockEntity {
 		return TextComponentUtil.build(PEBlocks.CONDENSER);
 	}
 
+	@Override
+	protected ResourceHandler<ItemResource> getContentsToDrop() {
+		return getAutomationHandler(null);
+	}
+
 	protected class CondenserStackHandler extends StackHandler {
 
 		protected CondenserStackHandler(int size) {
